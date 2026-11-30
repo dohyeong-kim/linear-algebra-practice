@@ -63,9 +63,9 @@
     <md number="yes">
       <mrow>C_{\mathbb F}(n) \amp  \le 7^{\log_2 n} C_{\mathbb F}(1)+\beta \sum_{i=0}^{\log_2 n-1}7^i 4^{\log_2 n-1-i}</mrow>
       <mrow> \amp \le n^{\log_2 7} C_{\mathbb F}(1) +  \frac{\beta}{4}  n^2  \log_2 n </mrow>
-      <mrow> \amp O(n^{\log_2^7})</mrow>
+      <mrow> \amp O(n^{\log_2 {7}})</mrow>
     </md>
-    입니다. 여기서 <m>\log_27 \approx 2.807</m>입니다. 
+    입니다. 여기서 <m>\log_2{7} \approx 2.807</m>입니다. 
   </p>
 
   <remark xml:id="remark-strassen-theoretical-and-memory-access">
