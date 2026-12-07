@@ -351,54 +351,88 @@ O((m+n)\log(m+n))
 <div class="para">수준으로 줄일 수 있습니다.</div>
 <div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-4" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para" id="sec-fast-polynomial-operations-5">핵심은 다항식을 계수로 나타내는 대신 여러 점에서의 값으로 나타내면 곱셈이 간단해진다는 것입니다. 같은 점에서 두 다항식의 값을 알고 있으면, 그 값을 곱하여 곱다항식의 값을 얻습니다. 그런 다음 이 값들로부터 계수를 복원합니다. 앞 절의 <a href="sec-fast-fourier-transform.html" class="internal" title="절 8.1: 푸리에변환과 그 가속">절 8.1</a>에서 설명한 FFT와 역 FFT를 이용하면 이 두 변환을 빠르게 수행할 수 있습니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-5" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="para" id="sec-fast-polynomial-operations-5">핵심은 다항식을 계수로 나타내는 대신 여러 점에서의 값으로 나타내면 곱셈이 간단해진다는 것입니다. 같은 점에서 두 다항식의 값을 알고 있으면, 그 값을 곱하여 곱다항식의 값을 얻습니다. 그런 다음 이 값들로부터 계수를 복원합니다. <a href="sec-fast-fourier-transform.html" class="internal" title="절 8.1: 푸리에변환과 그 가속">절 8.1</a>에서 보았듯이 이산푸리에변환은 계수 배열을 다항식으로 보고 그 다항식을 단위근들에서 계산하는 것과 같습니다. 그러므로 값을 구할 점을 단위근들로 정하면 FFT로 다항식의 값을 빠르게 계산할 수 있고, 역 FFT로 그 값들로부터 계수를 빠르게 복원할 수 있습니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-5" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para" id="sec-fast-polynomial-operations-6">구체적으로 <span class="process-math">\(N\)</span>을 <span class="process-math">\(N\geq m+n+1\)</span>을 만족하는 가장 작은 2의 거듭제곱으로 잡고, <span class="process-math">\(\omega=e^{2\pi i/N}\)</span>으로 둡니다. 곱다항식의 차수는 최대 <span class="process-math">\(m+n\)</span>이므로, 서로 다른 <span class="process-math">\(N\)</span>개의 점에서의 값이 있으면 그 계수가 유일하게 결정됩니다. 다음 세 단계로 곱셈을 수행합니다. 여기서는 이산푸리에변환에 양의 지수, 역변환에 음의 지수를 사용하는 규약으로 씁니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-6" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<details id="ex-dft-as-polynomial-evaluation" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
+<span class="type">예시</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">이산푸리에변환과 다항식의 값.</span>
+</h2></summary>
+<article class="example example-like knowl__content">
+<div class="para" id="ex-dft-as-polynomial-evaluation-2">길이 <span class="process-math">\(N=4\)</span>인 계수 배열 <span class="process-math">\((a_0,a_1,a_2,a_3)\)</span>을 생각합니다. 이 배열을 다항식의 계수로 보면 <span class="process-math">\(f(x)=a_0+a_1x+a_2x^2+a_3x^3\)</span>입니다. 이 배열의 이산푸리에변환이 <span class="process-math">\(f\)</span>를 <span class="process-math">\(4\)</span>제곱근들에서 계산한 값과 같음을 직접 확인해 보겠습니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#ex-dft-as-polynomial-evaluation-2" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<ol class="decimal" id="sec-fast-polynomial-operations-7">
-<li id="sec-fast-polynomial-operations-7-1">
-<div class="para logical" id="sec-fast-polynomial-operations-7-1-1">
+<div class="para logical" id="ex-dft-as-polynomial-evaluation-3">
+<div class="para">
+<span class="process-math">\(N=4\)</span>일 때 원시 <span class="process-math">\(4\)</span>제곱근은 <span class="process-math">\(\omega=e^{2\pi i/4}=\cos\frac{\pi}{2}+i\sin\frac{\pi}{2}=i\)</span>입니다. 따라서 <span class="process-math">\(4\)</span>제곱근 전체는 <span class="process-math">\(\omega^0=1\text{,}\)</span> <span class="process-math">\(\omega^1=i\text{,}\)</span> <span class="process-math">\(\omega^2=-1\text{,}\)</span> <span class="process-math">\(\omega^3=-i\)</span>입니다. 이산푸리에변환의 정의에 의하여</div>
+<div class="displaymath process-math" id="ex-dft-as-polynomial-evaluation-3-9">
+\begin{equation*}
+A_k=\sum_{j=0}^{3}a_j\omega^{jk}=\sum_{j=0}^{3}a_j\left(\omega^{k}\right)^{j}=f(\omega^k)
+\end{equation*}
+</div>
+<div class="para">입니다. 즉, <span class="process-math">\(A_k\)</span>는 다항식 <span class="process-math">\(f(x)=\sum_j a_jx^j\)</span>에 <span class="process-math">\(x=\omega^k\)</span>를 대입한 값과 식의 모양부터 같습니다.</div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#ex-dft-as-polynomial-evaluation-3" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<div class="para logical" id="ex-dft-as-polynomial-evaluation-4">
+<div class="para">이를 각 <span class="process-math">\(k\)</span>에 대하여 구체적으로 계산합니다. <span class="process-math">\(i^2=-1\text{,}\)</span> <span class="process-math">\(i^3=-i\text{,}\)</span> <span class="process-math">\((-i)^2=-1\text{,}\)</span> <span class="process-math">\((-i)^3=i\)</span>임을 이용하면</div>
+<div class="displaymath process-math" id="ex-dft-as-polynomial-evaluation-4-6">
+\begin{align*}
+A_0 \amp = a_0+a_1+a_2+a_3 = f(1),\\
+A_1 \amp = a_0+a_1i+a_2i^2+a_3i^3 = (a_0-a_2)+(a_1-a_3)i = f(i),\\
+A_2 \amp = a_0+a_1(-1)+a_2(-1)^2+a_3(-1)^3 = a_0-a_1+a_2-a_3 = f(-1),\\
+A_3 \amp = a_0+a_1(-i)+a_2(-i)^2+a_3(-i)^3 = (a_0-a_2)-(a_1-a_3)i = f(-i)
+\end{align*}
+</div>
+<div class="para">입니다.</div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#ex-dft-as-polynomial-evaluation-4" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<div class="para" id="ex-dft-as-polynomial-evaluation-5">따라서 계수 배열의 이산푸리에변환 <span class="process-math">\((A_0,A_1,A_2,A_3)\)</span>는 <span class="process-math">\(f\)</span>를 단위근 <span class="process-math">\(1,i,-1,-i\)</span>에서 계산한 값들과 정확히 일치합니다. 이처럼 이산푸리에변환은 “계수 표현”을 “단위근에서의 값 표현”으로 바꾸는 연산이며, FFT는 이 값들을 빠르게 계산하는 방법입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#ex-dft-as-polynomial-evaluation-5" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="예시 8.2.1: 이산푸리에변환과 다항식의 값"><a tabindex="-1" href="#ex-dft-as-polynomial-evaluation" title="Copy heading and permalink for 예시 8.2.1: 이산푸리에변환과 다항식의 값" aria-label="Copy heading and permalink for 예시 8.2.1: 이산푸리에변환과 다항식의 값">🔗</a></div>
+</article></details>
+<div class="para" id="sec-fast-polynomial-operations-7">구체적으로 <span class="process-math">\(N\)</span>을 <span class="process-math">\(N\geq m+n+1\)</span>을 만족하는 가장 작은 2의 거듭제곱으로 잡고, <span class="process-math">\(\omega=e^{2\pi i/N}\)</span>으로 둡니다. 곱다항식의 차수는 최대 <span class="process-math">\(m+n\)</span>이므로, 서로 다른 <span class="process-math">\(N\)</span>개의 점에서의 값이 있으면 그 계수가 유일하게 결정됩니다. 다음 세 단계로 곱셈을 수행합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-7" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<ol class="decimal" id="sec-fast-polynomial-operations-8">
+<li id="sec-fast-polynomial-operations-8-1">
+<div class="para logical" id="sec-fast-polynomial-operations-8-1-1">
 <div class="para">두 계수 배열의 뒤에 0을 덧붙여 길이를 <span class="process-math">\(N\)</span>으로 맞춥니다. 즉, <span class="process-math">\(i&gt;m\)</span>이면 <span class="process-math">\(a_i=0\text{,}\)</span> <span class="process-math">\(i&gt;n\)</span>이면 <span class="process-math">\(b_i=0\)</span>으로 두고 FFT를 적용하여</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-7-1-1-6">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-8-1-1-6">
 \begin{gather*}
 A_k=\sum_{j=0}^{N-1}a_j\omega^{jk}=f(\omega^k),\\
 B_k=\sum_{j=0}^{N-1}b_j\omega^{jk}=g(\omega^k) \qquad (0\leq k&lt;N)
 \end{gather*}
 </div>
 <div class="para">를 계산합니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-1-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-1-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 1"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-1" title="Copy heading and permalink for 항목 1" aria-label="Copy heading and permalink for 항목 1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 1"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-1" title="Copy heading and permalink for 항목 1" aria-label="Copy heading and permalink for 항목 1">🔗</a></div>
 </li>
-<li id="sec-fast-polynomial-operations-7-2">
-<div class="para logical" id="sec-fast-polynomial-operations-7-2-1">
+<li id="sec-fast-polynomial-operations-8-2">
+<div class="para logical" id="sec-fast-polynomial-operations-8-2-1">
 <div class="para">각 점에서의 값을 곱합니다.</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-7-2-1-1">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-8-2-1-1">
 \begin{equation*}
 C_k=A_kB_k=(fg)(\omega^k) \qquad (0\leq k&lt;N).
 \end{equation*}
 </div>
 <div class="para">이 단계에는 복소수 곱셈 <span class="process-math">\(N\)</span>번만 필요합니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-2-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-2-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 2"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-2" title="Copy heading and permalink for 항목 2" aria-label="Copy heading and permalink for 항목 2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 2"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-2" title="Copy heading and permalink for 항목 2" aria-label="Copy heading and permalink for 항목 2">🔗</a></div>
 </li>
-<li id="sec-fast-polynomial-operations-7-3">
-<div class="para logical" id="sec-fast-polynomial-operations-7-3-1">
+<li id="sec-fast-polynomial-operations-8-3">
+<div class="para logical" id="sec-fast-polynomial-operations-8-3-1">
 <div class="para">역 FFT를 적용하여 곱다항식의 계수를 복원합니다.</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-7-3-1-1">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-8-3-1-1">
 \begin{equation*}
 c_j=\frac{1}{N}\sum_{k=0}^{N-1}C_k\omega^{-jk} \qquad (0\leq j&lt;N).
 \end{equation*}
 </div>
 <div class="para">그러면 <span class="process-math">\(f(x)g(x)=\sum_{j=0}^{m+n}c_jx^j\)</span>이며, 나머지 계수는 0입니다. <span class="process-math">\(N\geq m+n+1\)</span>이라는 조건은 높은 차수의 항이 낮은 차수의 항과 겹치지 않도록 보장합니다. 실제로 변환에서 <span class="process-math">\(\omega^N=1\)</span>이므로, 길이가 부족하면 차수가 <span class="process-math">\(N\)</span>만큼 다른 항들을 구별할 수 없습니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 3"><a tabindex="-1" href="#sec-fast-polynomial-operations-7-3" title="Copy heading and permalink for 항목 3" aria-label="Copy heading and permalink for 항목 3">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 3"><a tabindex="-1" href="#sec-fast-polynomial-operations-8-3" title="Copy heading and permalink for 항목 3" aria-label="Copy heading and permalink for 항목 3">🔗</a></div>
 </li>
 </ol>
 <details id="ex-fft-polynomial-multiplication" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
-<span class="type">예시</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">FFT를 이용한 일차 다항식의 곱셈.</span>
+<span class="type">예시</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">FFT를 이용한 일차 다항식의 곱셈.</span>
 </h2></summary>
 <article class="example example-like knowl__content">
 <div class="para" id="ex-fft-polynomial-multiplication-2-1">
@@ -432,19 +466,21 @@ c_1 &amp;=\frac{21+(-5+10i)(-i)-1+(-5-10i)i}{4}=10
 <div class="para">입니다. 따라서 <span class="process-math">\(f(x)g(x)=3+10x+8x^2\)</span>입니다. 직접 전개한 결과와 일치합니다.</div>
 <div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#ex-fft-polynomial-multiplication-2-3" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="예시 8.2.1: FFT를 이용한 일차 다항식의 곱셈"><a tabindex="-1" href="#ex-fft-polynomial-multiplication" title="Copy heading and permalink for 예시 8.2.1: FFT를 이용한 일차 다항식의 곱셈" aria-label="Copy heading and permalink for 예시 8.2.1: FFT를 이용한 일차 다항식의 곱셈">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="예시 8.2.2: FFT를 이용한 일차 다항식의 곱셈"><a tabindex="-1" href="#ex-fft-polynomial-multiplication" title="Copy heading and permalink for 예시 8.2.2: FFT를 이용한 일차 다항식의 곱셈" aria-label="Copy heading and permalink for 예시 8.2.2: FFT를 이용한 일차 다항식의 곱셈">🔗</a></div>
 </article></details>
-<div class="para" id="sec-fast-polynomial-operations-9">두 번의 FFT와 한 번의 역 FFT에는 각각 <span class="process-math">\(O(N\log N)\)</span>번의 연산이 필요하고, 점별 곱셈에는 <span class="process-math">\(O(N)\)</span>번의 연산이 필요합니다. 따라서 전체 연산량은 <span class="process-math">\(O(N\log N)\)</span>입니다. 선택한 <span class="process-math">\(N\)</span>은 <span class="process-math">\(m+n+1\leq N&lt;2(m+n+1)\)</span>을 만족하므로, 차수가 커질 때 앞서 제시한 시간 복잡도를 얻습니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-9" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="para" id="sec-fast-polynomial-operations-10">두 번의 FFT와 한 번의 역 FFT에는 각각 <span class="process-math">\(O(N\log N)\)</span>번의 연산이 필요하고, 점별 곱셈에는 <span class="process-math">\(O(N)\)</span>번의 연산이 필요합니다. 따라서 전체 연산량은 <span class="process-math">\(O(N\log N)\)</span>입니다. 선택한 <span class="process-math">\(N\)</span>은 <span class="process-math">\(m+n+1\leq N&lt;2(m+n+1)\)</span>을 만족하므로, 차수가 커질 때 앞서 제시한 시간 복잡도를 얻습니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-10" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
 <article class="remark remark-like" id="rem-fft-rounding-error"><h2 class="heading">
-<span class="type">보조설명</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">반올림 오차와 정밀도.</span>
+<span class="type">보조설명</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">반올림 오차와 정밀도.</span>
 </h2>
 <div class="para" id="rem-fft-rounding-error-2">실제 구현에서 복소수의 계산에는 반올림 오차가 생길 수 있습니다. 특히 정수 계수 다항식의 곱을 계산할 때 결과를 가까운 정수로 반올림하려면, 각 계수의 오차가 <span class="process-math">\(1/2\)</span>보다 작도록 충분한 정밀도를 확보해야 합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#rem-fft-rounding-error-2" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="보조설명 8.2.2: 반올림 오차와 정밀도"><a tabindex="-1" href="#rem-fft-rounding-error" title="Copy heading and permalink for 보조설명 8.2.2: 반올림 오차와 정밀도" aria-label="Copy heading and permalink for 보조설명 8.2.2: 반올림 오차와 정밀도">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="보조설명 8.2.3: 반올림 오차와 정밀도"><a tabindex="-1" href="#rem-fft-rounding-error" title="Copy heading and permalink for 보조설명 8.2.3: 반올림 오차와 정밀도" aria-label="Copy heading and permalink for 보조설명 8.2.3: 반올림 오차와 정밀도">🔗</a></div>
 </article>
+<div class="para" id="sec-fast-polynomial-operations-12">지금까지 FFT를 이용하여 다항식의 곱셈을 빠르게 계산하는 방법을 살펴보았습니다. 이제 다항식 나눗셈으로 넘어가겠습니다. 먼저 나눗셈을 정의하고 표준적인 긴 나눗셈의 연산량을 분석한 다음, 빠른 곱셈을 이용하여 나눗셈을 가속하는 방법을 알아봅니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-12" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
 <article class="definition definition-like" id="def-polynomial-division"><h2 class="heading">
-<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">다항식 나눗셈.</span>
+<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">다항식 나눗셈.</span>
 </h2>
 <div class="para" id="def-polynomial-division-2">복소수 계수 다항식 <span class="process-math">\(f(x)\)</span>와 0이 아닌 다항식 <span class="process-math">\(g(x)\)</span>에 대하여, 다음 조건을 만족하는 다항식 <span class="process-math">\(q(x)\)</span>와 <span class="process-math">\(r(x)\)</span>를 구하는 연산을 <dfn class="terminology">다항식 나눗셈</dfn>이라고 합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#def-polynomial-division-2" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
@@ -463,14 +499,14 @@ f(x)=g(x)q(x)+r(x), \qquad r(x)=0 \text{ 또는 } \deg r&lt;\deg g
 <div class="para">입니다. 이때 <span class="process-math">\(q(x)\)</span>를 몫, <span class="process-math">\(r(x)\)</span>를 나머지라고 합니다. 몫과 나머지는 유일하게 결정됩니다.</div>
 <div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#def-polynomial-division-4" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.3: 다항식 나눗셈"><a tabindex="-1" href="#def-polynomial-division" title="Copy heading and permalink for 정의 8.2.3: 다항식 나눗셈" aria-label="Copy heading and permalink for 정의 8.2.3: 다항식 나눗셈">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.4: 다항식 나눗셈"><a tabindex="-1" href="#def-polynomial-division" title="Copy heading and permalink for 정의 8.2.4: 다항식 나눗셈" aria-label="Copy heading and permalink for 정의 8.2.4: 다항식 나눗셈">🔗</a></div>
 </article>
-<div class="para" id="sec-fast-polynomial-operations-12">
-<span class="process-math">\(\deg f=m\text{,}\)</span> <span class="process-math">\(\deg g=n\)</span>이라고 하겠습니다. <span class="process-math">\(f=0\)</span>이거나 <span class="process-math">\(\deg f&lt;n\)</span>이면 몫은 0이고 나머지는 <span class="process-math">\(f\)</span>입니다. 따라서 이후에는 <span class="process-math">\(m\geq n\)</span>인 경우를 다룹니다. 계수는 앞에서와 같이 <span class="process-math">\(f(x)=\sum_{i=0}^{m}a_ix^i\text{,}\)</span> <span class="process-math">\(g(x)=\sum_{j=0}^{n}b_jx^j\)</span>로 쓰며, <span class="process-math">\(b_n\neq 0\)</span>입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-12" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="para" id="sec-fast-polynomial-operations-14">
+<span class="process-math">\(\deg f=m\text{,}\)</span> <span class="process-math">\(\deg g=n\)</span>이라고 하겠습니다. <span class="process-math">\(f=0\)</span>이거나 <span class="process-math">\(\deg f&lt;n\)</span>이면 몫은 0이고 나머지는 <span class="process-math">\(f\)</span>입니다. 따라서 이후에는 <span class="process-math">\(m\geq n\)</span>인 경우를 다룹니다. 계수는 앞에서와 같이 <span class="process-math">\(f(x)=\sum_{i=0}^{m}a_ix^i\text{,}\)</span> <span class="process-math">\(g(x)=\sum_{j=0}^{n}b_jx^j\)</span>로 쓰며, <span class="process-math">\(b_n\neq 0\)</span>입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-14" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para logical" id="sec-fast-polynomial-operations-13">
+<div class="para logical" id="sec-fast-polynomial-operations-15">
 <div class="para">표준적인 긴 나눗셈은 최고차항을 차례로 제거합니다. 처음에 <span class="process-math">\(q=0\text{,}\)</span> <span class="process-math">\(r=f\)</span>로 두고, <span class="process-math">\(k=m-n,m-n-1,\ldots,0\)</span>의 순서로 다음 연산을 수행합니다. 현재 <span class="process-math">\(r\)</span>의 <span class="process-math">\(x^{n+k}\)</span> 계수를 <span class="process-math">\(d\)</span>라고 하면,</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-13-7">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-15-7">
 \begin{align*}
 t &amp;=d/b_n,\\
 q &amp;\leftarrow q+tx^k,\\
@@ -478,27 +514,27 @@ r &amp;\leftarrow r-tx^kg
 \end{align*}
 </div>
 <div class="para">로 갱신합니다. 매 단계에서 <span class="process-math">\(f=gq+r\)</span>가 유지되며, <span class="process-math">\(r\)</span>의 <span class="process-math">\(x^{n+k}\)</span> 항이 제거됩니다. 따라서 마지막에는 나머지의 차수가 <span class="process-math">\(n\)</span>보다 작거나 나머지가 0이 됩니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-13" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-15" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para logical" id="sec-fast-polynomial-operations-14">
+<div class="para logical" id="sec-fast-polynomial-operations-16">
 <div class="para">각 단계는 최대 <span class="process-math">\(n+1\)</span>개의 계수를 갱신하므로 <span class="process-math">\(O(n+1)\)</span>번의 연산이 필요합니다. 단계 수는 <span class="process-math">\(m-n+1\)</span>이므로 전체 연산량은</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-14-4">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-16-4">
 \begin{equation*}
 O((m-n+1)(n+1))
 \end{equation*}
 </div>
 <div class="para">입니다. 여기서 연산량은 복소수의 덧셈, 곱셈, 나눗셈을 각각 한 번의 연산으로 세어 계산합니다. 특히 <span class="process-math">\(n\)</span>과 <span class="process-math">\(m-n\)</span>이 모두 <span class="process-math">\(m\)</span>에 비례하면 연산량은 이차적으로 증가합니다. 반면 몫의 차수가 작거나 나누는 다항식의 차수가 작으면 표준 알고리즘도 효율적입니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-14" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-16" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
 <article class="definition definition-like" id="def-modulus-congruence"><h2 class="heading">
-<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h2>
 <div class="para" id="def-modulus-congruence-1-1">다항식 <span class="process-math">\(f\)</span>와 <span class="process-math">\(g\)</span>에 대하여 <span class="process-math">\(f\)</span>를 <span class="process-math">\(g\)</span>로 나눈 나머지가 <span class="process-math">\(r\)</span>이면, <span class="process-math">\(r\equiv f \pmod g\)</span>으로 씁니다. 더 일반적으로, <span class="process-math">\(f_1 \equiv f_2 \pmod g \)</span>는, <span class="process-math">\(f_1\)</span>과 <span class="process-math">\(f_2\)</span>가 <span class="process-math">\(g\)</span>로 나누었을 때 동일한 나머지를 갖는다는 뜻입니다. 나머지가 동일하다는 것은 <span class="process-math">\(f_1-f_2\)</span>가 <span class="process-math">\(g\)</span>로 나누어떨어진다는 것과 동치입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#def-modulus-congruence-1-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.4"><a tabindex="-1" href="#def-modulus-congruence" title="Copy heading and permalink for 정의 8.2.4" aria-label="Copy heading and permalink for 정의 8.2.4">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.5"><a tabindex="-1" href="#def-modulus-congruence" title="Copy heading and permalink for 정의 8.2.5" aria-label="Copy heading and permalink for 정의 8.2.5">🔗</a></div>
 </article>
 <article class="definition definition-like" id="def-reversed-polynomial"><h2 class="heading">
-<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">역순 다항식.</span>
+<span class="type">정의</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">역순 다항식.</span>
 </h2>
 <div class="para logical" id="def-reversed-polynomial-2">
 <div class="para">차수가 <span class="process-math">\(d\)</span> 이하인 다항식 <span class="process-math">\(h(x)=\sum_{j=0}^{d}h_jx^j\)</span>에 대하여, 계수의 순서를 뒤집은 다항식</div>
@@ -517,96 +553,102 @@ O((m-n+1)(n+1))
 </aside></details>
 <div class="para" id="def-reversed-polynomial-4">여기서 <span class="process-math">\(d\)</span>는 계수를 뒤집는 기준 차수이며, <span class="process-math">\(\deg h&lt;d\)</span>인 경우에도 높은 차수의 계수를 0으로 채워 정의합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#def-reversed-polynomial-4" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.5: 역순 다항식"><a tabindex="-1" href="#def-reversed-polynomial" title="Copy heading and permalink for 정의 8.2.5: 역순 다항식" aria-label="Copy heading and permalink for 정의 8.2.5: 역순 다항식">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="정의 8.2.6: 역순 다항식"><a tabindex="-1" href="#def-reversed-polynomial" title="Copy heading and permalink for 정의 8.2.6: 역순 다항식" aria-label="Copy heading and permalink for 정의 8.2.6: 역순 다항식">🔗</a></div>
 </article>
-<div class="para logical" id="sec-fast-polynomial-operations-17">
+<div class="para logical" id="sec-fast-polynomial-operations-19">
 <div class="para">고속 나눗셈의 핵심은 계수를 뒤집으면 최고차항부터 구하던 몫을 상수항부터 구할 수 있다는 점입니다. <span class="process-math">\(k=m-n+1\)</span>로 두고</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-17-2">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-19-2">
 \begin{equation*}
 F=\operatorname{rev}_m(f), \qquad G=\operatorname{rev}_n(g), \qquad Q=\operatorname{rev}_{m-n}(q)
 \end{equation*}
 </div>
 <div class="para">로 쓰겠습니다. <span class="process-math">\(f=gq+r\)</span>의 양변에 <span class="process-math">\(x^{-1}\)</span>을 대입하고 <span class="process-math">\(x^m\)</span>을 곱하면</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-17-6">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-19-6">
 \begin{equation*}
 F(x)=G(x)Q(x)+x^mr(x^{-1})
 \end{equation*}
 </div>
 <div class="para">입니다. <span class="process-math">\(\deg r&lt;n\)</span>이므로 마지막 항은 <span class="process-math">\(x^{m-n+1}=x^k\)</span>의 배수입니다. 따라서</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-17-9">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-19-9">
 \begin{equation*}
 F\equiv GQ\pmod{x^k}
 \end{equation*}
 </div>
-<div class="para">를 얻습니다. 이 합동식은 차수가 <span class="process-math">\(k\)</span>보다 작은 항들의 계수가 서로 같다는 뜻입니다. 또한 <span class="process-math">\(G(0)=b_n\neq 0\)</span>이므로 <span class="process-math">\(G\)</span>의 역원을 <span class="process-math">\(x^k\)</span>를 법으로 계산할 수 있습니다. 이 역원을 <span class="process-math">\(H\)</span>라고 하면</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-17-15">
+<div class="para">또한 <span class="process-math">\(G(0)=b_n\neq 0\)</span>이므로 <span class="process-math">\(G\)</span>의 역원, 즉,</div>
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-19-12">
+\begin{equation*}
+HG\equiv GH=1\pmod{x^k}
+\end{equation*}
+</div>
+<div class="para">인 <span class="process-math">\(H\)</span>를 계산할 수 있습니다.  이 역원 <span class="process-math">\(H\)</span>은</div>
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-19-15">
 \begin{equation*}
 Q\equiv FH\pmod{x^k}
 \end{equation*}
 </div>
-<div class="para">이므로, 역원 계산과 다항식 곱셈으로 몫을 구할 수 있습니다. 다항식 곱셈은 FFT로 가속하였으므로 역원 계산을 가속하면 됩니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-17" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="para">를 만족하므로,  <span class="process-math">\(Q\)</span>는 역원 계산과 다항식 곱셈으로 몫을 구할 수 있습니다. 다항식 곱셈은 FFT로 가속하였으므로 역원 계산을 가속하면 됩니다.</div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-19" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para logical" id="sec-fast-polynomial-operations-18">
+<div class="para logical" id="sec-fast-polynomial-operations-20">
 <div class="para">역원 <span class="process-math">\(H\)</span>의 계산은 뉴턴 반복으로 가속합니다. 먼저 <span class="process-math">\(H=b_n^{-1}\)</span>로 두면 <span class="process-math">\(GH\equiv 1\pmod{x}\)</span>입니다. 이미 <span class="process-math">\(GH\equiv 1\pmod{x^s}\)</span>인 근사 역원을 알고 있을 때,</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-18-5">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-20-5">
 \begin{equation*}
 H_{\mathrm{new}}\equiv H(2-GH)\pmod{x^{\min(2s,k)}}
 \end{equation*}
 </div>
-<div class="para">로 갱신합니다. 이 공식이 정확한 이유는</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-18-6">
+<div class="para">로 갱신합니다. 이 식이 성립하는 이유는</div>
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-20-6">
 \begin{equation*}
 1-GH(2-GH)=(1-GH)^2
 \end{equation*}
 </div>
 <div class="para">이기 때문입니다. 오른쪽은 <span class="process-math">\(x^{2s}\)</span>의 배수이므로 한 번의 반복마다 정확한 계수의 수를 두 배로 늘릴 수 있습니다. 각 곱셈 뒤에는 필요한 차수 미만의 항만 남깁니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-18" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-20" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<ol class="decimal" id="sec-fast-polynomial-operations-19">
-<li id="sec-fast-polynomial-operations-19-1">
-<div class="para" id="sec-fast-polynomial-operations-19-1-1">
-<span class="process-math">\(F\)</span>와 <span class="process-math">\(G\)</span>를 만들고, 뉴턴 반복으로 <span class="process-math">\(GH\equiv 1\pmod{x^k}\)</span>를 만족하는 <span class="process-math">\(H\)</span>를 계산합니다. 역원 계산에는 <span class="process-math">\(G\)</span>의 차수가 <span class="process-math">\(k\)</span>보다 작은 항들만 필요합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-1-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<ol class="decimal" id="sec-fast-polynomial-operations-21">
+<li id="sec-fast-polynomial-operations-21-1">
+<div class="para" id="sec-fast-polynomial-operations-21-1-1">
+<span class="process-math">\(F\)</span>와 <span class="process-math">\(G\)</span>를 만들고, 뉴턴 반복으로 <span class="process-math">\(GH\equiv 1\pmod{x^k}\)</span>를 만족하는 <span class="process-math">\(H\)</span>를 계산합니다. 역원 계산에는 <span class="process-math">\(G\)</span>의 차수가 <span class="process-math">\(k\)</span>보다 작은 항들만 필요합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-1-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 1"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-1" title="Copy heading and permalink for 항목 1" aria-label="Copy heading and permalink for 항목 1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 1"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-1" title="Copy heading and permalink for 항목 1" aria-label="Copy heading and permalink for 항목 1">🔗</a></div>
 </li>
-<li id="sec-fast-polynomial-operations-19-2">
-<div class="para" id="sec-fast-polynomial-operations-19-2-1">고속 다항식 곱셈으로 <span class="process-math">\(Q=(FH)\bmod x^k\)</span>를 구하고, <span class="process-math">\(q=\operatorname{rev}_{k-1}(Q)\)</span>로 몫을 복원합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-2-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<li id="sec-fast-polynomial-operations-21-2">
+<div class="para" id="sec-fast-polynomial-operations-21-2-1">고속 다항식 곱셈으로 <span class="process-math">\(Q=(FH)\bmod x^k\)</span>를 구하고, <span class="process-math">\(q=\operatorname{rev}_{k-1}(Q)\)</span>로 몫을 복원합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-2-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 2"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-2" title="Copy heading and permalink for 항목 2" aria-label="Copy heading and permalink for 항목 2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 2"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-2" title="Copy heading and permalink for 항목 2" aria-label="Copy heading and permalink for 항목 2">🔗</a></div>
 </li>
-<li id="sec-fast-polynomial-operations-19-3">
-<div class="para" id="sec-fast-polynomial-operations-19-3-1">다시 고속 다항식 곱셈을 사용하여 <span class="process-math">\(r=f-gq\)</span>를 계산합니다. 앞의 합동식에 의해 차수가 <span class="process-math">\(n\)</span> 이상인 항은 모두 소거되므로, 이 <span class="process-math">\(r\)</span>이 나머지입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<li id="sec-fast-polynomial-operations-21-3">
+<div class="para" id="sec-fast-polynomial-operations-21-3-1">다시 고속 다항식 곱셈을 사용하여 <span class="process-math">\(r=f-gq\)</span>를 계산합니다. 앞의 합동식에 의해 차수가 <span class="process-math">\(n\)</span> 이상인 항은 모두 소거되므로, 이 <span class="process-math">\(r\)</span>이 나머지입니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="항목 3"><a tabindex="-1" href="#sec-fast-polynomial-operations-19-3" title="Copy heading and permalink for 항목 3" aria-label="Copy heading and permalink for 항목 3">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="항목 3"><a tabindex="-1" href="#sec-fast-polynomial-operations-21-3" title="Copy heading and permalink for 항목 3" aria-label="Copy heading and permalink for 항목 3">🔗</a></div>
 </li>
 </ol>
-<div class="para logical" id="sec-fast-polynomial-operations-20">
+<div class="para logical" id="sec-fast-polynomial-operations-22">
 <div class="para">전체 나눗셈 과정의 복잡도를 알아봅시다. <span class="process-math">\(f\)</span>의 차수는 <span class="process-math">\(m\)</span>이고, <span class="process-math">\(g\)</span>의 차수는 <span class="process-math">\(n\text{,}\)</span> <span class="process-math">\(k= m-n+1\)</span>임을 상기합니다. 계수 개수가 최대 <span class="process-math">\(t\)</span>인 두 다항식의 곱셈 비용을 <span class="process-math">\(M(t)\)</span>라고 하겠습니다. FFT를 사용하면 <span class="process-math">\(M(t)=O(t\log(t+1))\)</span>입니다. 뉴턴 반복에서 필요한 곱셈의 크기는 2, 4, 8 등의 순서로 증가하여 마지막에 <span class="process-math">\(O(k)\)</span>가 됩니다. 따라서 각 단계의 비용을 합하면</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-20-10">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-22-10">
 \begin{equation*}
 O\left(\sum_{j=0}^{\lceil\log_2 k\rceil}2^j\log(2^j+1)\right)=O(k\log(k+1))
 \end{equation*}
 </div>
 <div class="para">입니다. 즉, 반복 횟수가 로그 크기라고 해서 전체 비용에 로그 인자가 하나 더 붙지는 않습니다. 몫 복원까지도 <span class="process-math">\(O(k\log(k+1))\)</span>번의 연산이면 충분합니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-20" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-22" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="para logical" id="sec-fast-polynomial-operations-21">
+<div class="para logical" id="sec-fast-polynomial-operations-23">
 <div class="para">나머지를 구하는 곱 <span class="process-math">\(gq\)</span>의 차수는 최대 <span class="process-math">\(m\)</span>이므로, 몫과 나머지를 모두 구하는 고속 나눗셈의 전체 연산량은</div>
-<div class="displaymath process-math" id="sec-fast-polynomial-operations-21-3">
+<div class="displaymath process-math" id="sec-fast-polynomial-operations-23-3">
 \begin{equation*}
 O((m+1)\log(m+2))
 \end{equation*}
 </div>
 <div class="para">입니다. 따라서 큰 차수의 다항식 나눗셈도 FFT 곱셈과 같은 준선형 연산량으로 수행할 수 있습니다.</div>
-<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-21" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#sec-fast-polynomial-operations-23" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
 <article class="remark remark-like" id="rem-fast-polynomial-division-error"><h2 class="heading">
-<span class="type">보조설명</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">고속 나눗셈의 수치 오차.</span>
+<span class="type">보조설명</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">고속 나눗셈의 수치 오차.</span>
 </h2>
 <div class="para" id="rem-fast-polynomial-division-error-2">이 분석은 정확한 복소수 연산을 가정합니다. 실제 부동소수점 구현에서는 FFT의 반올림 오차뿐 아니라 역원 계산 과정에서의 오차도 고려해야 합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#rem-fast-polynomial-division-error-2" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="보조설명 8.2.6: 고속 나눗셈의 수치 오차"><a tabindex="-1" href="#rem-fast-polynomial-division-error" title="Copy heading and permalink for 보조설명 8.2.6: 고속 나눗셈의 수치 오차" aria-label="Copy heading and permalink for 보조설명 8.2.6: 고속 나눗셈의 수치 오차">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="보조설명 8.2.7: 고속 나눗셈의 수치 오차"><a tabindex="-1" href="#rem-fast-polynomial-division-error" title="Copy heading and permalink for 보조설명 8.2.7: 고속 나눗셈의 수치 오차" aria-label="Copy heading and permalink for 보조설명 8.2.7: 고속 나눗셈의 수치 오차">🔗</a></div>
 </article>
 <section class="exercises" id="exercises-fast-polynomial-operations">
 <h2 class="heading hide-type">
@@ -681,7 +723,7 @@ O((m+1)\log(m+2))
 <details id="exer-fpo-fft-by-hand-3" class="hint solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">단서</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
 <div class="hint solution-like knowl__content">
 <div class="para" id="exer-fpo-fft-by-hand-3-1">
-<span class="process-math">\(\omega=i\)</span>이고 평가점은 순서대로 <span class="process-math">\(1,i,-1,-i\)</span>입니다. <a href="sec-fast-polynomial-operations.html#ex-fft-polynomial-multiplication" class="xref" data-knowl="./knowl/xref/ex-fft-polynomial-multiplication.html" data-reveal-label="Reveal" data-close-label="Close" title="예시 8.2.1: FFT를 이용한 일차 다항식의 곱셈">예시 8.2.1</a>과 같은 방법으로 계산하십시오. <span class="process-math">\(C\)</span>에서 <span class="process-math">\(0\)</span>이 아닌 성분은 두 개뿐이므로 역변환이 간단합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#exer-fpo-fft-by-hand-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<span class="process-math">\(\omega=i\)</span>이고 평가점은 순서대로 <span class="process-math">\(1,i,-1,-i\)</span>입니다. <a href="sec-fast-polynomial-operations.html#ex-fft-polynomial-multiplication" class="xref" data-knowl="./knowl/xref/ex-fft-polynomial-multiplication.html" data-reveal-label="Reveal" data-close-label="Close" title="예시 8.2.2: FFT를 이용한 일차 다항식의 곱셈">예시 8.2.2</a>과 같은 방법으로 계산하십시오. <span class="process-math">\(C\)</span>에서 <span class="process-math">\(0\)</span>이 아닌 성분은 두 개뿐이므로 역변환이 간단합니다.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#exer-fpo-fft-by-hand-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="단서 8.2.3.1"><a tabindex="-1" href="#exer-fpo-fft-by-hand-3" title="Copy heading and permalink for 단서 8.2.3.1" aria-label="Copy heading and permalink for 단서 8.2.3.1">🔗</a></div>
 </div></details>
@@ -1016,7 +1058,7 @@ O((m+1)\log(m+2))
 </li>
 <li id="exer-fpo-division-sensitivity-2-1-6-4">
 <div class="para" id="exer-fpo-division-sensitivity-2-1-6-4-1">
-<span class="process-math">\(f\)</span>의 계수가 앞선 계산에서 얻은 값이어서 상대오차 <span class="process-math">\(2^{-53}\)</span> 정도를 포함한다고 하십시오. <span class="process-math">\(m=60\text{,}\)</span> <span class="process-math">\(\epsilon=2^{-53}\)</span>일 때 (c)의 값을 계산하십시오. 이 결과가 <a href="sec-fast-polynomial-operations.html#rem-fast-polynomial-division-error" class="xref" data-knowl="./knowl/xref/rem-fast-polynomial-division-error.html" data-reveal-label="Reveal" data-close-label="Close" title="보조설명 8.2.6: 고속 나눗셈의 수치 오차">보조설명 8.2.6</a>에 대하여 무엇을 말해 주는지 설명하십시오. 또한 이 오차가 FFT나 뉴턴 반복을 쓰는지와 관계없이 생기는 이유를 설명하십시오.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#exer-fpo-division-sensitivity-2-1-6-4-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+<span class="process-math">\(f\)</span>의 계수가 앞선 계산에서 얻은 값이어서 상대오차 <span class="process-math">\(2^{-53}\)</span> 정도를 포함한다고 하십시오. <span class="process-math">\(m=60\text{,}\)</span> <span class="process-math">\(\epsilon=2^{-53}\)</span>일 때 (c)의 값을 계산하십시오. 이 결과가 <a href="sec-fast-polynomial-operations.html#rem-fast-polynomial-division-error" class="xref" data-knowl="./knowl/xref/rem-fast-polynomial-division-error.html" data-reveal-label="Reveal" data-close-label="Close" title="보조설명 8.2.7: 고속 나눗셈의 수치 오차">보조설명 8.2.7</a>에 대하여 무엇을 말해 주는지 설명하십시오. 또한 이 오차가 FFT나 뉴턴 반복을 쓰는지와 관계없이 생기는 이유를 설명하십시오.<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#exer-fpo-division-sensitivity-2-1-6-4-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="항목 d"><a tabindex="-1" href="#exer-fpo-division-sensitivity-2-1-6-4" title="Copy heading and permalink for 항목 d" aria-label="Copy heading and permalink for 항목 d">🔗</a></div>
 </li>
