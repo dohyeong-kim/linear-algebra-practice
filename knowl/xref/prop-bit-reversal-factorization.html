@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="proposition theorem-like"><h2 class="heading">
+<span class="type">명제</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.1.18</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">비트 반전 순열의 분해.</span>
+</h2>
+<div class="para logical">
+<div class="para">
+<span class="process-math">\(n=2^k\text{,}\)</span> <span class="process-math">\(k\ge1\text{,}\)</span> <span class="process-math">\(m=n/2\)</span>일 때 다음이 성립한다.</div>
+<div class="displaymath process-math">
+\begin{align*}
+R_n^2 &amp;= I_n,\qquad R_n^{-1}=R_n,\\
+R_n &amp;= \begin{pmatrix}R_m&amp;0\\0&amp;R_m\end{pmatrix}S_n.
+\end{align*}
+</div>
+<div class="para">따라서 비트 반전 순열은 짝수·홀수 분리 순열을 각 묶음 안에서 재귀적으로 적용하여 얻는다. 또한 <span class="process-math">\(\rho_k\)</span>는 <span class="process-math">\(t&lt;\rho_k(t)\)</span>인 각 쌍 <span class="process-math">\((t,\rho_k(t))\)</span>을 교환하는 서로 겹치지 않는 전치들의 곱으로 분해된다.</div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#prop-bit-reversal-factorization-2-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="명제 8.1.18: 비트 반전 순열의 분해"><a tabindex="-1" href="#prop-bit-reversal-factorization" title="Copy heading and permalink for 명제 8.1.18: 비트 반전 순열의 분해" aria-label="Copy heading and permalink for 명제 8.1.18: 비트 반전 순열의 분해">🔗</a></div>
+</article>
+<details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h2 class="heading"><span class="type">증명<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h2></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical">
+<div class="para">비트의 순서를 두 번 뒤집으면 원래 첨자를 얻으므로 <span class="process-math">\(\rho_k^2\)</span>는 항등순열입니다. 따라서 고정되지 않는 첨자들은 서로 교환되는 쌍을 이룹니다. 한편,</div>
+<div class="displaymath process-math">
+\begin{align*}
+\rho_k(j) &amp;= 2\rho_{k-1}(j),\qquad 0\le j&lt;m,\\
+\rho_k(m+j) &amp;= 2\rho_{k-1}(j)+1,\qquad 0\le j&lt;m.
+\end{align*}
+</div>
+<div class="para">그러므로 먼저 <span class="process-math">\(S_n\)</span>으로 짝수·홀수 좌표를 분리하고, 두 묶음에 각각 <span class="process-math">\(R_m\)</span>을 적용하면 <span class="process-math">\(R_n\)</span>을 얻습니다. 행렬의 곱에서는 오른쪽 인자부터 적용한다는 점에 유의합니다.</div>
+<div class="autopermalink" aria-hidden="true" data-description="문단"><a tabindex="-1" href="#prop-bit-reversal-factorization-3-1" title="Copy heading and permalink for 문단" aria-label="Copy heading and permalink for 문단">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="증명 8.1.18.1"><a tabindex="-1" href="#prop-bit-reversal-factorization-3" title="Copy heading and permalink for 증명 8.1.18.1" aria-label="Copy heading and permalink for 증명 8.1.18.1">🔗</a></div>
+</article></details><span class="incontext"><a class="internal" href="sec-fast-fourier-transform.html#prop-bit-reversal-factorization">In Context</a></span>
+</body>
+</html>
