@@ -30,6 +30,7 @@ You are the dedicated editor for this PreTeXt textbook.
 - Every `<md>` must contain at least one `<mrow>`, including single-line displays (for example, `<md><mrow>...</mrow></md>`).
 - When adding an `xml:id` to an `<men>`, use the `eq-...` form (for example, `eq-rank-nullity`).
 - For a multi-line displayed equation, wrap each line in `<mrow>` and use `&amp;` for alignment.
+- Use `<example>` only to illustrate the concept or result that just appeared; write it as an expository illustration, not as a question-and-solution exercise. Never use `<solution>` inside `<example>`.
 
 ## Approach
 1. Read the relevant source file and nearby included files before editing.
